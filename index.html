@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Button</title>
+</head>
+<body>
+  <h1>Click Counter Button</h1>
+  <button id="clickBtn">Click Me!</button>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, doc, updateDoc, increment } 
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAeamxPTjm6z5m8GvXQl9iF-5m1UDA41WQ",
+      authDomain: "click-counter-4c0e9.firebaseapp.com",
+      projectId: "click-counter-4c0e9",
+      storageBucket: "click-counter-4c0e9.appspot.com",
+      messagingSenderId: "435708043557",
+      appId: "1:435708043557:web:2b1cf049267e689953abcc"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Reference to document
+    const counterRef = doc(db, "clicks", "counter");
+
+    document.getElementById("clickBtn").addEventListener("click", async () => {
+      await updateDoc(counterRef, {
+        count: increment(1)
+      });
+      alert("Click registered!");
+    });
+  </script>
+</body>
+</html>
